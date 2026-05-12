@@ -1,0 +1,44 @@
+# Pinned dependencies for the casp-aypy conda env (Python 3.12, torch 2.7.1).
+# Install with: pip install -r requirements.txt
+# (torch / torchvision / torchaudio are installed separately via setup.sh
+#  with --index-url to pick the right CUDA wheel.)
+
+# --- Protenix v1.0.0 deps (from Protenix.1.0.0/requirements.txt, pinned) ---
+scipy>=1.9.0
+ml_collections==1.1.0
+tqdm==4.67.1
+pandas==2.3.1
+PyYAML==6.0.2
+matplotlib==3.10.5
+ipywidgets==8.1.7
+py3Dmol==2.5.2
+rdkit==2025.9.3
+biopython==1.85
+biotite==1.4.0
+modelcif==1.4
+gemmi==0.6.7
+pdbeccdutils==1.0.0
+fair-esm==2.0.0
+scikit-learn==1.7.1
+scikit-learn-extra==0.3.0
+deepspeed==0.17.5
+pydantic>=2.0.0
+triton==3.3.1
+optree==0.17.0
+protobuf==6.31.1
+icecream==2.1.7
+ipdb==0.13.13
+wandb==0.21.1
+numpy==2.4.1
+einops==0.8.2
+
+# --- RNAPro-specific extras (not in Protenix deps) ---
+dm-tree==0.1.9
+posix_ipc==1.3.0
+
+# --- cuequivariance (must match torch 2.7 ABI; install AFTER torch) ---
+cuequivariance-ops-torch-cu12==0.8.0
+cuequivariance-torch==0.8.0
+
+# --- arnie (wraps EternaFold for BPP base-pair probability computation) ---
+arnie

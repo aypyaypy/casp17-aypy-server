@@ -1,0 +1,64 @@
+# fix(parse_all_sequences_fasta): `[auth` 不在 format (R2303 等 CASP 配信) で stoichiometry を fallback として n_chains に反映
+# - homodimer (count>=2) の R2303 が旧コードで n_chains=1 として処理 → N_token=84 だけで template 168 と mismatch crash
+# - 全 entity の `[auth` 出現 0 かつ stoichiometry の entry 数 == entity 数なら順序対応で count 上書き
+# 対象: repository/RNAPro_assembly/runner/inference.py
+# 適用方法: cd repository/RNAPro_assembly && patch -p1 < PATCHES/001-stoichiometry-fallback.patch
+--- a/runner/inference.py
++++ b/runner/inference.py
+@@ -450,7 +450,7 @@
+     return "rna"
+ 
+ 
+-def _parse_all_sequences_fasta(fasta_text: str):
++def _parse_all_sequences_fasta(fasta_text: str, stoichiometry: str = ""):
+     """all_sequences カラム (FASTA) を parse し、entity 毎の (entity_id, sequence, n_chains) を返す。
+ 
+     FASTA header 形式例:
+@@ -458,6 +458,9 @@
+       >9JGM_1|Chains A[auth C], C[auth D]|...| → n_chains=2
+ 
+     n_chains は header に現れる "[auth" の出現回数でカウントする。
++    `[auth` が一切無い format (例: CASP server 配信 ">R2303_1|Chains A,B|...|") に対しては、
++    stoichiometry ("A:2;B:1" 等) の entry 順 ↔ entity FASTA 出現順 の index 対応で
++    fallback の n_chains を採用する。
+     """
+     if not fasta_text or not isinstance(fasta_text, str):
+         return []
+@@ -487,6 +490,27 @@
+         elif line:
+             current_seq.append(line.replace(" ", ""))
+     flush()
++
++    # `[auth` 無し format への stoichiometry fallback
++    # 全 entity の header に `[auth` が無く (= 上で n_chains=1 になっている) かつ
++    # stoichiometry の entry 数が entity 数と一致する場合、 順序対応で n_chains を上書き。
++    has_auth_marker = "[auth" in fasta_text.lower()
++    if (not has_auth_marker) and stoichiometry and entities:
++        sto_counts: list[int] = []
++        for part in str(stoichiometry).split(";"):
++            part = part.strip()
++            if ":" not in part:
++                continue
++            try:
++                sto_counts.append(int(part.split(":", 1)[1].strip()))
++            except ValueError:
++                continue
++        if len(sto_counts) == len(entities):
++            entities = [
++                (eid, seq, sto_counts[i])
++                for i, (eid, seq, _) in enumerate(entities)
++            ]
++
+     return entities
+ 
+ 
+@@ -518,7 +542,8 @@
+     RNA tokens を先頭に配置することを前提にするため)。
+     """
+     fasta_text = row.get("all_sequences", "") if hasattr(row, "get") else getattr(row, "all_sequences", "")
+-    entities_parsed = _parse_all_sequences_fasta(fasta_text)
++    stoichiometry = row.get("stoichiometry", "") if hasattr(row, "get") else getattr(row, "stoichiometry", "")
++    entities_parsed = _parse_all_sequences_fasta(fasta_text, stoichiometry)
+ 
+     rna_entries, protein_entries, dna_entries = [], [], []
+     for ent_id, seq, n_chains in entities_parsed:
