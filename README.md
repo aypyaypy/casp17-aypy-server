@@ -28,14 +28,14 @@ forces a RNAPro skip (the RNAPro stack does not model ligands).
 
 ### Routing table
 
-| Category | Protenix (slots 1–3) | RNAPro (slots 4–5) |
-|---|---|---|
-| R-monomer | BPP top-3 (eligible) / plain top-3 | concat top-2 |
-| R-multimer-homo | plain top-3 | assembly top-2 |
-| R-multimer-hetero | plain top-3 | assembly top-2 |
-| M-target | plain top-3 | skipped (partner mode) |
-| target with ligand | plain top-3 | skipped (ligand mode) |
-| target > VRAM envelope | plain top-3 | skipped (envelope mode) |
+| Category               | Protenix (slots 1–3)               | RNAPro (slots 4–5) |
+| ---------------------- | ---------------------------------- | ------------------ |
+| R-monomer              | BPP top-3 (eligible) / plain top-3 | normal top-2       |
+| R-multimer-homo        | plain top-3                        | assembly top-2     |
+| R-multimer-hetero      | plain top-3                        | assembly top-2     |
+| M-target               | plain top-5                        | skipped            |
+| target with ligand     | plain top-5                        | skipped            |
+| target > VRAM envelope | plain top-5                        | skipped            |
 
 Fallback: insufficient RNAPro emits → backfilled with Protenix top-4/5.
 TBM is computed for RNAPro priors and diagnostic only, never submitted.
