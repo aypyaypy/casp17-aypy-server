@@ -58,10 +58,10 @@ Final output: `out/<target_id>/casp_submit/model_{1..5}.pdb` + `slot_mapping.jso
     — TBM template-pool construction
 - Kaggle CLI + `~/.kaggle/kaggle.json` (`chmod 600`)
 - Dataset access:
-  - **Public**: `theoviel/rnapro-src`, `jaejohn/rnapro-ccd-cache`,
-    `shujun717/ribonanzanet2`
-  - **Private** (Collaborator invite needed, contact `aypyaypy`):
-    `aypyaypy/{protenix-v1-common, protenix-v1-bpp, protenix-base-v1-ckpt,
+  - `theoviel/rnapro-src`
+  - `jaejohn/rnapro-ccd-cache`
+  - `shujun717/ribonanzanet2`
+  - `aypyaypy/{protenix-v1-common, protenix-v1-bpp, protenix-base-v1-ckpt,
     rna3dii-028-23-ema4959, rnapro-assembly, eternafold}`
 
 ## Setup
@@ -259,6 +259,12 @@ bash setup.sh
 - RNAPro (Kaggle public): https://kaggle.com/datasets/theoviel/rnapro-src
 - US-align: https://github.com/pylelab/USalign
 - CASP16 RNA assessment: Kretsch et al. 2025, *Proteins*
+
+## License
+
+The code in this repository is released under the Apache License 2.0
+(see `LICENSE`). Bundled and downloaded third-party software keeps its own
+license; see `THIRD_PARTY_LICENSES.md`.
 
 ## Contact
 
